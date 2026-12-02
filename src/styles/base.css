@@ -1,0 +1,220 @@
+/* Design tokens and shared component styles (shared by every entry point). Tailwind is imported by each entry CSS. */
+/* Design tokens: light by default, dark when the system asks for it. */
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --panel-2: #f1f3f6;
+  --line: #e2e6ec;
+  --text: #16202c;
+  --muted: #5d6b7c;
+  --accent: #0f6fd6;
+  --accent-soft: #e5f0fc;
+  --good: #0f8a5f;
+  --good-soft: #e3f5ee;
+  --warn: #b26a00;
+  --warn-soft: #fdf1dc;
+  --bad: #c2362f;
+  --bad-soft: #fbe7e5;
+  --fly: #0f6fd6;
+  --drive: #c06a12;
+  --land: #e4e8ed;
+  --sea: #f3f6f9;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a;
+    --panel: #171e26;
+    --panel-2: #1e2731;
+    --line: #2a3542;
+    --text: #e6ebf1;
+    --muted: #94a3b4;
+    --accent: #5aa7ff;
+    --accent-soft: #15283d;
+    --good: #45c08f;
+    --good-soft: #13291f;
+    --warn: #f0b04c;
+    --warn-soft: #2e2412;
+    --bad: #f07a72;
+    --bad-soft: #321716;
+    --fly: #5aa7ff;
+    --drive: #f0a24c;
+    --land: #232d38;
+    --sea: #121820;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f141a;
+  --panel: #171e26;
+  --panel-2: #1e2731;
+  --line: #2a3542;
+  --text: #e6ebf1;
+  --muted: #94a3b4;
+  --accent: #5aa7ff;
+  --accent-soft: #15283d;
+  --good: #45c08f;
+  --good-soft: #13291f;
+  --warn: #f0b04c;
+  --warn-soft: #2e2412;
+  --bad: #f07a72;
+  --bad-soft: #321716;
+  --fly: #5aa7ff;
+  --drive: #f0a24c;
+  --land: #232d38;
+  --sea: #121820;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-fly: var(--fly);
+  --color-drive: var(--drive);
+  --color-land: var(--land);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-feature-settings: 'tnum' 1;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.field {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  min-width: 0;
+}
+
+.field:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--panel-2);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  white-space: nowrap;
+}
+
+.leaflet-container {
+  background: var(--sea);
+  font: inherit;
+}
+
+.stop-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+
+/* Page grid: map on top on phones; timeline left, map + panels right on wide screens. */
+.planner-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'map' 'main' 'side';
+}
+
+@media (min-width: 1024px) {
+  .planner-grid {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'main map' 'main side';
+  }
+}
+
+/* Side gutter that also clears a phone's side system bar; sticky header below the top inset. */
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.sticky-top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
