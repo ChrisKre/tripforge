@@ -34,7 +34,7 @@ The first version (planner UI, pricing engine, live-price adapters) exists. The 
 | Simulator-backed UI, market explorer, scenario tools | 🔜 M9 |
 | Scale and validation (benchmarks, invariants, calibration against stylised facts) | 🔜 M10 |
 
-Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Milestones and success criteria: [docs/ROADMAP.md](docs/ROADMAP.md).
+Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Milestones and success criteria: [docs/ROADMAP.md](docs/ROADMAP.md). Decision log: [docs/DECISIONS.md](docs/DECISIONS.md). Next user stories: [docs/BACKLOG.md](docs/BACKLOG.md).
 
 ## Run it
 

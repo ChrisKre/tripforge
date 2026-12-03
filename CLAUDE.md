@@ -1,6 +1,10 @@
 # TripForge: notes for working sessions
 
-Multi-modal trip search and optimisation on a simulated travel market. Read `README.md`, `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` (milestones M1–M10) first.
+Multi-modal trip search and optimisation on a simulated travel market. Read `README.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` (milestones M1–M10), `docs/DECISIONS.md` and `docs/BACKLOG.md` first.
+
+## Workflow
+- Each session implements user stories from `docs/BACKLOG.md`. Mark a story `doing` at the start and `done` when its acceptance criteria pass.
+- Any decision that changes the design, a dependency or a convention gets a new entry in `docs/DECISIONS.md` (D-xxx) in the same commit. Answer open questions (Q-x) there as they are resolved.
 
 ## Rules
 - **Made-up data only.** No real people, bookings, accounts, keys or tokens. Real airports (OurAirports) and land outlines (Natural Earth) are public domain and fine.
